@@ -20,6 +20,10 @@
 ### 主界面
 悬浮窗默认显示在屏幕中下方，半透明黑色背景，实时显示当前按键。
 
+![Combo](Screenshots/Combo.png)
+
+![Space](Screenshots/Space.png)
+
 ### 不同按键类型展示
 
 **字母键** - 绿色大字体
@@ -137,7 +141,7 @@ AI开发日志
 
 ## GitHub 仓库
 
-[jiaxianhua/ToastKeys](https://github.com/jiaxianhua/ToastKeys)
+[build-your-own-x-with-ai/ToastKeys](https://github.com/build-your-own-x-with-ai/ToastKeys)
 
 ## 许可证
 
