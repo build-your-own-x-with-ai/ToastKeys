@@ -24,6 +24,10 @@
 
 ![Space](Screenshots/Space.png)
 
+F1 Help
+
+![F1](Screenshots/F1.png)
+
 ### 不同按键类型展示
 
 **字母键** - 绿色大字体
