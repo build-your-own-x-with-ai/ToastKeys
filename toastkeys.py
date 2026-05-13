@@ -320,12 +320,25 @@ class ToastKeysWindow:
         """显示帮助文档"""
         help_window = tk.Toplevel(self.root)
         help_window.title("ToastKeys - 帮助文档")
-        help_window.geometry("600x500")
+        help_window.geometry("650x600")
         help_window.attributes('-topmost', True)
         help_window.configure(bg='#1a1a1a')
 
+        # 创建滚动容器
+        canvas = tk.Canvas(help_window, bg='#1a1a1a', highlightthickness=0)
+        scrollbar = tk.Scrollbar(help_window, orient="vertical", command=canvas.yview)
+        scrollable_frame = tk.Frame(canvas, bg='#1a1a1a')
+
+        scrollable_frame.bind(
+            "<Configure>",
+            lambda e: canvas.configure(scrollregion=canvas.bbox("all"))
+        )
+
+        canvas.create_window((0, 0), window=scrollable_frame, anchor="nw")
+        canvas.configure(yscrollcommand=scrollbar.set)
+
         # 主容器
-        main_container = tk.Frame(help_window, bg='#1a1a1a')
+        main_container = tk.Frame(scrollable_frame, bg='#1a1a1a')
         main_container.pack(fill=tk.BOTH, expand=True, padx=20, pady=20)
 
         # 标题
@@ -412,6 +425,33 @@ class ToastKeysWindow:
         )
         usage_label.pack(anchor='w')
 
+        # GitHub 仓库
+        github_title = tk.Label(
+            main_container,
+            text="\n【GitHub 仓库】",
+            bg='#1a1a1a',
+            fg='#ffffff',
+            font=('Arial', 13, 'bold')
+        )
+        github_title.pack(anchor='w', pady=(10, 5))
+
+        github_link = tk.Label(
+            main_container,
+            text="https://github.com/build-your-own-x-with-ai/ToastKeys",
+            bg='#1a1a1a',
+            fg='#00d4ff',
+            font=('Arial', 11, 'underline'),
+            cursor='hand2'
+        )
+        github_link.pack(anchor='w')
+
+        # 点击打开链接
+        def open_github(event):
+            import webbrowser
+            webbrowser.open("https://github.com/build-your-own-x-with-ai/ToastKeys")
+
+        github_link.bind('<Button-1>', open_github)
+
         # 作者信息
         author_label = tk.Label(
             main_container,
@@ -438,6 +478,16 @@ class ToastKeysWindow:
             activeforeground='#00ffff'
         )
         close_btn.pack(pady=(20, 0))
+
+        # 布局滚动条和画布
+        canvas.pack(side="left", fill="both", expand=True)
+        scrollbar.pack(side="right", fill="y")
+
+        # 鼠标滚轮支持
+        def on_mousewheel(event):
+            canvas.yview_scroll(int(-1*(event.delta/120)), "units")
+
+        canvas.bind_all("<MouseWheel>", on_mousewheel)
 
     def on_press(self, key):
         """按键按下事件"""
