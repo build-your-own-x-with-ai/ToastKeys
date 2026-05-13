@@ -137,7 +137,7 @@ AI开发日志
 
 ## GitHub 仓库
 
-[build-your-own-x-with-ai/ToastKeys](https://github.com/build-your-own-x-with-ai/ToastKeys)
+[jiaxianhua/ToastKeys](https://github.com/jiaxianhua/ToastKeys)
 
 ## 许可证
 
